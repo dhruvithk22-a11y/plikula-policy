@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilikula Cosmic Reminder Hub</title>
+  
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function() {
+      // ನಿಮ್ಮ ಅಧಿಕೃತ Public Key
+      emailjs.init({ publicKey: "vKZwuMFJXqXLJdS7T" });
+    })();
+  </script>
+
+  <style>
+    :root {
+      --space-black: #05050d;
+      --neon-cyan: #00f2fe;
+      --neon-purple: #9d50bb;
+      --glass-panel: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #020010 0%, #0b0726 50%, #020010 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #ffffff;
+    }
+
+    .hub-card {
+      background: var(--glass-panel);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 35px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .header-area {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .header-area h1 {
+      font-size: 24px;
+      background: linear-gradient(to right, var(--neon-cyan), var(--neon-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .header-area p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--neon-cyan);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .input-ctrl {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    .input-ctrl:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+    }
+
+    input[type="time"].input-ctrl {
+      font-family: monospace;
+      font-size: 16px;
+      color: #ffb703;
+      cursor: pointer;
+    }
+
+    .submit-launch-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 10px;
+    }
+
+    .submit-launch-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(157, 80, 187, 0.4);
+    }
+
+    .submit-launch-btn:disabled {
+      background: #2b2638;
+      color: rgba(255,255,255,0.3);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .hidden { display: none !important; }
+
+    .ticket-receipt {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px dashed var(--neon-cyan);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .ticket-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .ticket-row:last-child { border-bottom: none; }
+    .t-label { color: rgba(255,255,255,0.5); }
+    .t-val { font-weight: bold; color: #fff; font-family: monospace; }
+  </style>
+</head>
+<body>
+
+  <div class="hub-card">
+    
+    <div id="form-container-view">
+      <div class="header-area">
+        <h1>Pilikula Planetarium</h1>
+        <p>Set your custom target show alert & email reminder</p>
+      </div>
+
+      <form id="reminder-launch-form">
+        <div class="form-group">
+          <label>Explorer Name</label>
+          <input type="text" id="form-name" class="input-ctrl" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="form-email" class="input-ctrl" placeholder="name@domain.com" required>
+        </div>
+
+        <div class="form-group">
+          <label>Target Presentation Time</label>
+          <input type="time" id="form-time" class="input-ctrl" value="14:30" required>
+        </div>
+
+        <div class="form-group">
+          <label>Select Presentation</label>
+          <select id="form-show" class="input-ctrl" required>
+            <option value="Our Cosmic Journey / ನಮ್ಮ ಬ್ರಹ್ಮಾಂಡ ಯಾನ">Our Cosmic Journey / ನಮ್ಮ ಬ್ರಹ್ಮಾಂಡ ಯಾನ</option>
+            <option value="To Worlds Beyond / ವಿಶ್ವದ ಆಚೆಗೆ">To Worlds Beyond / ವಿಶ್ವದ ಆಚೆಗೆ</option>
+            <option value="Mysteries of the Sun / ಸೂರ್ಯನ ರಹಸ್ಯಗಳು">Mysteries of the Sun / ಸೂರ್ಯನ ರಹಸ್ಯಗಳು</option>
+          </select>
+        </div>
+
+        <button type="submit" id="submit-action-btn" class="submit-launch-btn">
+          Activate Auto-Reminder
+        </button>
+      </form>
+    </div>
+
+    <div id="success-container-view" class="hidden" style="text-align: center;">
+      <div style="font-size: 40px; color: var(--neon-cyan); margin-bottom: 10px;">⚡</div>
+      <h2 style="font-size: 20px; color: #fff;">Reminder Dispatched!</h2>
+      <p style="font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 5px;">Your interactive planetarium token has been generated successfully.</p>
+      
+      <div class="ticket-receipt">
+        <div class="ticket-row"><span class="t-label">Passenger:</span><span class="t-val" id="t-out-name">--</span></div>
+        <div class="ticket-row"><span class="t-label">Target Mail:</span><span class="t-val" id="t-out-email" style="color: var(--neon-cyan);">--</span></div>
+        <div class="ticket-row"><span class="t-label">Alert Time:</span><span class="t-val" id="t-out-time" style="color: #ffb703;">--</span></div>
+        <div class="ticket-row"><span class="t-label">Show Model:</span><span class="t-val" id="t-out-show" style="font-size: 11px;">--</span></div>
+        <div class="ticket-row"><span class="t-label">Pipeline Status:</span><span class="t-val" style="color: #10b981;">Armed (250 OK)</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById('reminder-launch-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const btn = document.getElementById('submit-action-btn');
+      const inputName = document.getElementById('form-name').value.trim();
+      const inputEmail = document.getElementById('form-email').value.trim();
+      const inputTime = document.getElementById('form-time').value;
+      const inputShow = document.getElementById('form-show').value;
+
+      btn.disabled = true;
+      btn.innerText = 'Routing to Space Servers...';
+
+      // ಆಟೋ-ರಿಪ್ಲೈ ಮ್ಯಾಪಿಂಗ್ ಪೇಲೋಡ್ (Neutralizes EmailJS 422 mismatch)
+      const payloadParams = {
+        name: inputName,
+        user_name: inputName,
+        visitor_name: inputName,
+        
+        to_email: inputEmail,
+        email: inputEmail,
+        user_email: inputEmail,
+        reply_to: "no-reply@pilikula.com",
+        
+        time: inputTime,
+        show_time: inputTime,
+        
+        title: inputShow,
+        show_title: inputShow,
+        message: `Your tracking request for ${inputShow} at ${inputTime} is verified.`
+      };
+
+      // EmailJS ಕನೆಕ್ಷನ್ ಡಿಸ್ಪಾಚ್
+      emailjs.send("service_mic6bra", "template_5wslqb8", payloadParams)
+        .then(() => {
+          document.getElementById('t-out-name').innerText = inputName;
+          document.getElementById('t-out-email').innerText = inputEmail;
+          document.getElementById('t-out-time').innerText = inputTime;
+          document.getElementById('t-out-show').innerText = inputShow.split('/')[0];
+
+          document.getElementById('form-container-view').classList.add('hidden');
+          document.getElementById('success-container-view').classList.remove('hidden');
+        })
+        .catch((err) => {
+          console.error("Transmission Failure:", err);
+          alert("Error sending reminder. Please check your template variables.");
+          btn.disabled = false;
+          btn.innerText = 'Activate Auto-Reminder';
+        });
+    });
+  </script>
+</body>
+</html>
